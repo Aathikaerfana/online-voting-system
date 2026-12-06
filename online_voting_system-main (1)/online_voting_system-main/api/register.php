@@ -10,6 +10,16 @@
     $tmp_name = $_FILES['image']['tmp_name'];
     $role = $_POST['role'];
 
+    $image = basename($image);
+    $ext = strtolower(pathinfo($image, PATHINFO_EXTENSION));
+    if(!in_array($ext, array("jpg", "jpeg", "png", "gif"), true) || @getimagesize($tmp_name) === false){
+        echo '<script>
+                alert("Only JPG, PNG or GIF images are allowed!");
+                window.location = "../routes/register.php";
+            </script>';
+        exit;
+    }
+
     if($cpass!=$pass){
         echo '<script>
                 alert("Passwords do not match!");
